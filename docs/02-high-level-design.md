@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | 02 — High-Level Design |
-| **Version** | 1.2 (simplified scope — see the 01 SRS change log: AI search only, sub-city only, fewer classes) |
-| **Date** | 13 November 2026 |
+| **Version** | 1.3 (same design scope; schedule reset recorded in document 04) |
+| **Date** | 12 December 2026 |
 | **Depends on** | 01 Software Requirements Specification (requirement IDs such as FR-SRC-05 refer to it) |
 | **Followed by** | 03 Architecture and Folder Structure, 04 Implementation Plan |
 

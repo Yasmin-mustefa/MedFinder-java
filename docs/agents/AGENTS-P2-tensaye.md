@@ -1,6 +1,6 @@
 # AGENTS.md — P2 Tensaye Daniel (MedFinder)
 
-Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
+Version 1.3 — 12 December 2026 — schedule reset; aligned with documents 01–05 v1.3
 
 > **To the AI agent reading this:** you are helping **one specific team member** of a five-person student team. Read this whole file before writing any code. Parts 1, 7, 8 and 9 are about *this person*; Parts 2–6 and 10–12 are shared by the whole team and are identical in every member's file. Your reply must always end with the **Work Report** described in Part 11.
 
@@ -50,7 +50,7 @@ Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
 
 ## Part 3 — Project Summary
 
-**MedFinder** is a Java **command-line** application for **Addis Ababa** that helps a patient find out, before travelling, which **verified pharmacy** has a medicine in stock, at what price, how recently that stock was confirmed, and whether the pharmacy is in the customer's own sub-city. It is an **Object-Oriented Programming course project** (chapters 1–6) built by five students in four weeks (14 Nov – 11 Dec 2026): **57 classes, about 2,000–2,400 lines of code** (tests not counted).
+**MedFinder** is a Java **command-line** application for **Addis Ababa** that helps a patient find out, before travelling, which **verified pharmacy** has a medicine in stock, at what price, how recently that stock was confirmed, and whether the pharmacy is in the customer's own sub-city. It is an **Object-Oriented Programming course project** (chapters 1–6) built by five students. The remaining implementation window is **13–28 Dec 2026**, with final project completion on **31 Dec 2026**: **57 classes, about 2,000–2,400 lines of code** (tests not counted).
 
 | Who | What they do |
 |---|---|
@@ -68,7 +68,7 @@ Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
 
 ### 3.1 The five project documents (your source of truth)
 
-The developer will give you these files (in `docs/` of the repository, or pasted into the chat). All are at **version 1.2 (13 Nov 2026)**. **When this file and a document disagree, the document wins** — tell the developer. If you cannot see a document you need, ask the developer to paste the section.
+The developer will give you these files (in `docs/` of the repository, or pasted into the chat). All are at **version 1.3 (12 Dec 2026; schedule reset only, scope unchanged)**. **When this file and a document disagree, the document wins** — tell the developer. If you cannot see a document you need, ask the developer to paste the section.
 
 | Doc | Title | Use it for |
 |---|---|---|
@@ -82,11 +82,13 @@ The developer will give you these files (in `docs/` of the repository, or pasted
 
 | Milestone | Date | Meaning |
 |---|---|---|
-| M1 | 19 Nov | Project builds; model, exceptions, console helper, abstract `Menu`, `CsvFile` and repository interfaces exist; sample data ready; AI "hello" call works from Java |
-| M2 | 26 Nov | All file repositories load the seed data; login, pharmacy registration and approval, stock add work through services; search and AI parsing work in tests |
-| M3 | 2 Dec | **Feature complete** — every Must requirement usable from menus. No new features after this. |
-| M4 | 8 Dec | Release candidate; all AT scenarios pass; slides and manual ready |
-| Delivery | 11 Dec | Submission and presentation |
+| Completed baseline | 12 Dec | T01–T08, T11, T22 and T13 are reported complete; 47 tests pass. Remaining foundation work is tracked below. |
+| Progress demonstration | Thu 17 Dec afternoon | Report only work already completed; do not imply unfinished features are implemented. |
+| M2 | 23 Dec | Core data access, configuration, services, search and AI components integrated in dependency order. |
+| M3 | 26 Dec | Target feature-complete menus; all Must workflows usable. |
+| M4 / code complete | Mon 28 Dec | Acceptance fixes and release candidate complete. |
+| Rehearsal / contingency | 29–30 Dec | Rehearse and handle release blockers only. |
+| Final completion | Thu 31 Dec | Final project completion/submission. |
 
 ---
 
@@ -226,25 +228,25 @@ Full details and "Done when" criteria: document 04, Section 5.
 
 | ID | Task | Pred. | Due | Done when |
 |---|---|---|---|---|
-| — | Choose the LLM service and obtain an access key for every member who runs AI mode (document 04, Section 3) | — | 15 Nov | Service chosen; keys handed out (never committed) |
-| T22 | LLM service chosen; key obtained; a small Java program sends one request and prints the answer | — | 16 Nov | Real answer received from Java |
-| T23 | AI contracts: `LlmClient`, `AiOutcome` (nested `Kind`, factories), `AiServiceException` | T03 (P4) | **19 Nov** | Reviewed by P1 |
-| T16 | `AppConfig` (settings, environment override, `public static final` constants) and example settings file | T01 (P1) | 21 Nov | Settings and environment override work |
-| T25 | `HttpLlmClient`: request, 15 s timeout, multi-catch → `AiServiceException` | T22, T23 | 22 Nov | Timeout and no-network give `AiServiceException` |
-| T26 | `system-prompt.txt` and `PromptBuilder` | T23 | 23 Nov | Valid JSON for ten sample requests |
-| T27 | `AiResponseParser` with tests (SEARCH with/without sub-city, UNSUPPORTED, fenced, invalid, six keywords) | T23 | 26 Nov | All sample cases pass |
-| T35 (empty) | Empty `CustomerMenu` merged so `StartMenu` can open it | T10b (P3) | **27 Nov** | P5's `StartMenu` can open it |
-| T30 | `AiAssistantService` with `AiAssistantServiceTest` using `FakeLlmClient` | T25, T26, T27 | 29 Nov | Every row of HLD 8.4 gives the right outcome |
-| T35 | `CustomerMenu` (search by name, results table with match level, catalogue, set/clear sub-city) | T10b (P3), T24, T24b (P5), T29 (P1) | 30 Nov | AT-07 to AT-10 work |
-| T36 | `AiModeMenu` (flow F5: configured check, keywords, sub-city resolution, per-keyword results, unsupported, fallback) | T29 (P1), T30, T24b (P5), T35 | 2 Dec | AT-11 to AT-15 work |
-| T42 | AI hardening: prompt adjustments from real answers; 20 test requests (searches with and without sub-city, misspelt sub-city, dose question, nonsense) | T36 | 5 Dec | No AI text displayed; failures fall back correctly |
-| T40 | Fix defects in your own files | T38 (P1) | 7 Dec | No open Must defect |
+| — | Confirm the selected LLM service and member access keys are available (document 04, Section 3) | — | 14 Dec | Service chosen; keys handed out (never committed) |
+| T22 | LLM service chosen; key obtained; a small Java program sends one request and prints the answer | — | Done pre-reset | Real answer received from Java |
+| T23 | AI contracts: `LlmClient`, `AiOutcome` (nested `Kind`, factories), `AiServiceException` | T03 (P4) | 14 Dec | Reviewed by P1 |
+| T16 | `AppConfig` (settings, environment override, `public static final` constants) and example settings file | T01 (P1) | 15 Dec | Settings and environment override work |
+| T25 | `HttpLlmClient`: request, 15 s timeout, multi-catch → `AiServiceException` | T22, T23 | 19 Dec | Timeout and no-network give `AiServiceException` |
+| T26 | `system-prompt.txt` and `PromptBuilder` | T23 | 19 Dec | Valid JSON for ten sample requests |
+| T27 | `AiResponseParser` with tests (SEARCH with/without sub-city, UNSUPPORTED, fenced, invalid, six keywords) | T23 | 21 Dec | All sample cases pass |
+| T35 (empty) | Empty `CustomerMenu` merged so `StartMenu` can compile against it | T10b (P3) | 22 Dec | P5's `StartMenu` can open it |
+| T30 | `AiAssistantService` with `AiAssistantServiceTest` using `FakeLlmClient` | T25, T26, T27 | 23 Dec | Every row of HLD 8.4 gives the right outcome |
+| T35 | `CustomerMenu` (search by name, results table with match level, catalogue, set/clear sub-city) | T10b (P3), T24, T24b (P5), T29 (P1) | 25 Dec | AT-07 to AT-10 work |
+| T36 | `AiModeMenu` (flow F5: configured check, keywords, sub-city resolution, per-keyword results, unsupported, fallback) | T29 (P1), T30, T24b (P5), T35 | 26 Dec | AT-11 to AT-15 work |
+| T42 | AI hardening: prompt adjustments from real answers; 20 test requests (searches with and without sub-city, misspelt sub-city, dose question, nonsense) | T36 | 27 Dec | No AI text displayed; failures fall back correctly |
+| T40 | Fix defects in your own files | T38 (P1), T39 | 28 Dec | No open Must defect |
 
 Delivery checklist (document 04, Section 12): AI mode tested on the presentation computer, plus plan B (disconnect the network and show the fallback).
 
-**Others are waiting for:** AI contracts (19 Nov) → P1 for review; `AppConfig` (21 Nov) → P1, P3, P5; an empty `CustomerMenu` (27 Nov) → P5's `StartMenu`; working `AiAssistantService` (29 Nov); the AI demonstration plan. `CustomerMenu` and `AiModeMenu` are on the **critical path** at the end.
+**Others are waiting for:** AI contracts (14 Dec) → P1 review; `AppConfig` (15 Dec) → P1, P3, P5; empty `CustomerMenu` (22 Dec) → P5 `StartMenu`; `AiAssistantService` (23 Dec). `CustomerMenu` and `AiModeMenu` remain on the critical path.
 
-**You need from others:** exception base class (P4, 15 Nov); `ConsoleHelper` and `Menu` (P3, 18–19 Nov); `CatalogueService` and `LocalityService` (P5, 23 Nov); `SearchService` (P1, 28 Nov; signature fixed in HLD 4.7).
+**You need from others:** exception base class and T22 proof of concept are already complete; `ConsoleHelper` and `Menu` (P3, 14–15 Dec); `CatalogueService` and `LocalityService` (P5, 20–21 Dec); `SearchService` (P1, 23 Dec; signature fixed in HLD 4.7).
 
 ## Part 9 — Design Rules for Your Classes
 

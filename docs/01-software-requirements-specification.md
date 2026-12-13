@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | 01 — Software Requirements Specification |
-| **Version** | 1.2 (simplified baseline for implementation) |
-| **Date** | 13 November 2026 |
+| **Version** | 1.3 (schedule reset; scope unchanged) |
+| **Date** | 12 December 2026 |
 | **Related documents** | 02 High-Level Design · 03 Architecture and Folder Structure · 04 Implementation Plan · 05 Team Responsibilities and Dependencies |
 
 ## Change Log
@@ -14,6 +14,7 @@
 | 1.0 | 11 Nov 2026 | First baseline |
 | 1.1 | 11 Nov 2026 | Addis Ababa only; location = region, sub-city, optional woreda with area-match score; licence stored only and unique; administrator may withdraw a Verified pharmacy; `localities.csv`; NFR-09 (object-oriented design). |
 | 1.2 | 13 Nov 2026 | **Simplification for a one-month, five-person course project.** **AI mode is search only:** the customer describes what they need and where they live; the LLM returns search keywords and, optionally, a sub-city; MedFinder searches its own data. AI medicine information (INFO intent), the AI-GENERATED label and caution text, strength/form filters, the 120-word limit and the per-run request limit are removed. **Location is sub-city only:** woreda is removed everywhere; match levels are *Same sub-city* and *Other area*; same-sub-city results are listed first. **Smaller scope:** pharmacy list by status, the pharmacy detail view and catalogue filters are removed. **New:** administrator can list all user accounts (FR-ACC-09). Section 7 lists every removed or changed requirement. Applies to all five documents. |
+| 1.3 | 12 Dec 2026 | Schedule reset only: progress demonstration on 17 Dec; implementation window 13–28 Dec; code-complete target 28 Dec; final completion 31 Dec. Product scope and requirements are unchanged. |
 
 ---
 
@@ -106,7 +107,7 @@ Java 17 or later on Windows, Linux or macOS; a terminal supporting standard text
 | C-02 | Data stored in local delimited text (CSV) files; no database server |
 | C-03 | External libraries limited to a JSON library (Gson) and JUnit 5 for tests |
 | C-04 | The LLM is reached through a web API using Java's built-in HTTP client |
-| C-05 | The delivery deadline is about one month after 14 November 2026 (planning date: 11 December 2026, to be confirmed with the instructor) |
+| C-05 | Final project completion is 31 December 2026; implementation and code-complete target is 28 December 2026, leaving 29–30 December as contingency. The progress demonstration is 17 December 2026 afternoon. |
 | C-06 | The development team has five members with mixed Java experience; the design must stay simple and well separated |
 | C-07 | The code is built mainly with the concepts of course chapters 1–6. Concepts from outside those chapters are limited to those listed in document 02, Section 15.3 |
 

@@ -1,6 +1,6 @@
 # AGENTS.md — P1 Worku Wondoson (MedFinder)
 
-Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
+Version 1.3 — 12 December 2026 — schedule reset; aligned with documents 01–05 v1.3
 
 > **To the AI agent reading this:** you are helping **one specific team member** of a five-person student team. Read this whole file before writing any code. Parts 1, 7, 8 and 9 are about *this person*; Parts 2–6 and 10–12 are shared by the whole team and are identical in every member's file. Your reply must always end with the **Work Report** described in Part 11.
 
@@ -25,7 +25,7 @@ Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
 > - Removed from your files: `SearchResponse`, `RankingPolicy`, `CsvRow`, `UserRowMapper`, `ConsoleApp`, the in-memory repositories, `FixedClock` and the logging; tasks T06b, T18 and T31 are gone (`support/FakeLlmClient` moved to P2).
 > - Added: `SearchResult implements Comparable<SearchResult>` (BR-10); `RowMapper<T>` now works on `Map<String,String>` rows and has a `default mapAll`; `FileUserRepository implements UserRepository, RowMapper<User>`.
 > - `SearchService` has one operation, `searchByName(text, district or null)`; no filters, no woreda, no location-scoring interface. `StartMenu` (P5) now routes by role, so there is no `ConsoleApp`.
-> - Exceptions are unchecked; `CsvFile` throws `IOException` and repositories translate it. Management task: the **v1.2 scope agreement** with the instructor (15 Nov).
+> - Exceptions are unchecked; `CsvFile` throws `IOException` and repositories translate it. Management task: confirm the existing v1.2 scope and final submission details with the instructor on 13 Dec.
 
 ---
 
@@ -50,7 +50,7 @@ Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
 
 ## Part 3 — Project Summary
 
-**MedFinder** is a Java **command-line** application for **Addis Ababa** that helps a patient find out, before travelling, which **verified pharmacy** has a medicine in stock, at what price, how recently that stock was confirmed, and whether the pharmacy is in the customer's own sub-city. It is an **Object-Oriented Programming course project** (chapters 1–6) built by five students in four weeks (14 Nov – 11 Dec 2026): **57 classes, about 2,000–2,400 lines of code** (tests not counted).
+**MedFinder** is a Java **command-line** application for **Addis Ababa** that helps a patient find out, before travelling, which **verified pharmacy** has a medicine in stock, at what price, how recently that stock was confirmed, and whether the pharmacy is in the customer's own sub-city. It is an **Object-Oriented Programming course project** (chapters 1–6) built by five students. The remaining implementation window is **13–28 Dec 2026**, with final project completion on **31 Dec 2026**: **57 classes, about 2,000–2,400 lines of code** (tests not counted).
 
 | Who | What they do |
 |---|---|
@@ -68,7 +68,7 @@ Version 1.2 — 13 November 2026 — aligned with documents 01–05 v1.2
 
 ### 3.1 The five project documents (your source of truth)
 
-The developer will give you these files (in `docs/` of the repository, or pasted into the chat). All are at **version 1.2 (13 Nov 2026)**. **When this file and a document disagree, the document wins** — tell the developer. If you cannot see a document you need, ask the developer to paste the section.
+The developer will give you these files (in `docs/` of the repository, or pasted into the chat). All are at **version 1.3 (12 Dec 2026; schedule reset only, scope unchanged)**. **When this file and a document disagree, the document wins** — tell the developer. If you cannot see a document you need, ask the developer to paste the section.
 
 | Doc | Title | Use it for |
 |---|---|---|
@@ -82,11 +82,13 @@ The developer will give you these files (in `docs/` of the repository, or pasted
 
 | Milestone | Date | Meaning |
 |---|---|---|
-| M1 | 19 Nov | Project builds; model, exceptions, console helper, abstract `Menu`, `CsvFile` and repository interfaces exist; sample data ready; AI "hello" call works from Java |
-| M2 | 26 Nov | All file repositories load the seed data; login, pharmacy registration and approval, stock add work through services; search and AI parsing work in tests |
-| M3 | 2 Dec | **Feature complete** — every Must requirement usable from menus. No new features after this. |
-| M4 | 8 Dec | Release candidate; all AT scenarios pass; slides and manual ready |
-| Delivery | 11 Dec | Submission and presentation |
+| Completed baseline | 12 Dec | T01–T08, T11, T22 and T13 are reported complete; 47 tests pass. Remaining foundation work is tracked below. |
+| Progress demonstration | Thu 17 Dec afternoon | Report only work already completed; do not imply unfinished features are implemented. |
+| M2 | 23 Dec | Core data access, configuration, services, search and AI components integrated in dependency order. |
+| M3 | 26 Dec | Target feature-complete menus; all Must workflows usable. |
+| M4 / code complete | Mon 28 Dec | Acceptance fixes and release candidate complete. |
+| Rehearsal / contingency | 29–30 Dec | Rehearse and handle release blockers only. |
+| Final completion | Thu 31 Dec | Final project completion/submission. |
 
 ---
 
@@ -229,27 +231,27 @@ Full details and "Done when" criteria: document 04, Section 5.
 
 | ID | Task | Pred. | Due | Done when |
 |---|---|---|---|---|
-| T01 | Repository, Maven project, `.gitignore`, package folders, README stub, branch rules | — | 14 Nov | Everyone can clone and run `mvn clean test` |
-| T02 | Gson and JUnit 5; packaging into `target/medfinder.jar` | T01 | 14 Nov | `java -jar` starts a placeholder |
-| T06 | Repository interfaces (5) | T05a (P4) | 15 Nov | Match HLD 4.9 |
-| T07 | `CsvFile` (read by header into `List<Map<String,String>>`, safe write, quoting; try-with-resources; `throws IOException`) and `RowMapper<T>` with `default mapAll` | T01 | 17 Nov | Round trip with commas and quotes; columns in a different order read correctly; a malformed row is skipped with a warning |
-| T13 | `FileUserRepository implements UserRepository, RowMapper<User>` — **the pattern every file repository copies** | T05a, T06, T07 | 19 Nov | Loads seed users as `Pharmacist`/`Administrator`; saves and reloads |
-| T17 | `TextSimilarity` (static; `int[][]` Levenshtein) with tests ("amoxcillin" example) | T01 | 21 Nov | All sample cases pass |
-| T21 | `AppContext`, `Main` (`try … finally`), `SeedDataCopier` (`ageHours` → `lastConfirmedAt`) | T13, T16 (P2) | 24 Nov | A fresh run loads files and shows Fresh, Aging and Stale records |
-| T29 | `SearchService` (HLD 7.3) and `SearchResult` | T14, T15 (P5), T17, T08 (P4) | 28 Nov | Correct order: in stock first, same sub-city first, score, price, name; unverified excluded |
-| T38 | First end-to-end run on a clean checkout; defect list | M3 | 3 Dec | Defects logged with owner |
-| T41 | Check the result order with the sample data; adjust constants if needed (with P5) | T38 | 4 Dec | Orders look sensible in AT-07 to AT-11 |
-| T43 | README complete (build, run, settings, demo accounts, reset data) | M3 | 5 Dec | A new person can run the program from the README alone |
-| T40 | Fix defects in your own files | T38 | 7 Dec | No open Must defect |
-| T46 | Release candidate; reset `data`; tag v1.0 (with P5) | T40 | 9 Dec | Clean clone runs the demo with correct freshness labels |
-| T47 | Rehearsal (twice, timed, with P3); every member explains their own classes | T45 (P3) | 9–10 Dec | Fits the allowed time |
-| T48 | Submission package handed in | T46 | 11 Dec | Confirmed by the instructor |
+| T01 | Repository, Maven project, `.gitignore`, package folders, README stub, branch rules | — | Done pre-reset | Everyone can clone and run `mvn clean test` |
+| T02 | Gson and JUnit 5; packaging into `target/medfinder.jar` | T01 | Done pre-reset | `java -jar` starts a placeholder |
+| T06 | Repository interfaces (5) | T05a (P4) | Done pre-reset | Match HLD 4.9 |
+| T07 | `CsvFile` (read by header into `List<Map<String,String>>`, safe write, quoting; try-with-resources; `throws IOException`) and `RowMapper<T>` with `default mapAll` | T01 | Done pre-reset | Round trip with commas and quotes; columns in a different order read correctly; a malformed row is skipped with a warning |
+| T13 | `FileUserRepository implements UserRepository, RowMapper<User>` — **the pattern every file repository copies** | T05a, T06, T07 | Done 12 Dec | Loads seed users as `Pharmacist`/`Administrator`; saves and reloads |
+| T17 | `TextSimilarity` (static; `int[][]` Levenshtein) with tests ("amoxcillin" example) | T01 | 16 Dec | All sample cases pass |
+| T21 | `AppContext`, `Main` (`try … finally`), `SeedDataCopier` (`ageHours` → `lastConfirmedAt`) | T13, T16 (P2), T12 (P5) | 20 Dec | A fresh run loads files and shows Fresh, Aging and Stale records |
+| T29 | `SearchService` (HLD 7.3) and `SearchResult` | T14, T15 (P5), T17, T08 (P4) | 23 Dec | Correct order: in stock first, same sub-city first, score, price, name; unverified excluded |
+| T38 | First end-to-end run on a clean checkout; defect list | Core menus and services | 26 Dec | Defects logged with owner |
+| T41 | Check the result order with the sample data; adjust constants if needed (with P5) | T38 | 27 Dec | Orders look sensible in AT-07 to AT-11 |
+| T43 | README complete (build, run, settings, demo accounts, reset data) | T21 | 27 Dec | A new person can run the program from the README alone |
+| T40 | Fix defects in your own files | T38, T39 | 28 Dec | No open Must defect |
+| T46 | Release candidate; reset `data`; tag v1.0 (with P5) | T40 | 28 Dec | Clean clone runs the demo with correct freshness labels |
+| T47 | Rehearsal (twice, timed, with P3); every member explains their own classes | T45 (P3), T46 | 29–30 Dec | Fits the allowed time |
+| T48 | Final submission/package completion | T46, T47 | 31 Dec | Confirmed by the instructor |
 
-**Management (document 04, Section 3):** create the GitHub repository and invite all members (14 Nov); confirm the delivery date and what is submitted, **get the instructor's agreement to the v1.2 scope** (SRS Section 7), and confirm that a command-line application is acceptable (all 15 Nov). Also: daily check-in, merging, schedule, risks and cut decisions (document 04, Section 11).
+**Management (document 04, Section 3):** repository, build and baseline are already in place. Confirm the final submission format and that the existing v1.2 scope remains acceptable on 13 Dec. Coordinate daily check-ins, reviews, schedule, risks and cut decisions through the 28 Dec code-complete target.
 
-**Early handoffs others are waiting for:** project skeleton (14 Nov) → everyone; repository interfaces (15 Nov) → P3, P5; `CsvFile` (17 Nov) → P5; `FileUserRepository` pattern (19 Nov) → P5; `TextSimilarity` (21 Nov) → P5 (`matchDistrict`); `AppContext` (24 Nov); `SearchService` (28 Nov) → P2. The interfaces, the file repository pattern and `SearchService` are on the **critical path**.
+**Early handoffs others are waiting for:** T13's repository pattern is merged (12 Dec); `TextSimilarity` is due 16 Dec; remaining file repositories 18–19 Dec; `AppContext` 20 Dec; `SearchService` 23 Dec. These remain on the critical path.
 
-**What you need from others:** model skeleton, `Location`, `MatchLevel` (P4, 15 Nov); `FreshnessClassifier` (P4, 16 Nov); seed data (P5, 18 Nov); AI contracts (P2, 19 Nov, for review); `AppConfig` (P2, 21 Nov); the four other file repositories (P5, 21–22 Nov); all services as they are merged (P3, P5, P2, 23–29 Nov).
+**What you need from others:** completed model, repository interfaces, CSV core, `FreshnessClassifier` and `PasswordHasher` are available; AI contracts (P2, 14 Dec), `AppConfig` (P2, 15 Dec), seed data (P5, 15 Dec), and the four remaining file repositories (P5, 18–19 Dec). Services and menus follow the dates in document 04.
 
 ## Part 9 — Design Rules for Your Classes
 
@@ -263,7 +265,7 @@ Full details and "Done when" criteria: document 04, Section 5.
 | `StockRepository` | `List<StockRecord> findByPharmacy(int)` · `List<StockRecord> findByMedicine(int)` · `StockRecord find(int pharmacyId, int medicineId)` · `void save(StockRecord)` · `void delete(int pharmacyId, int medicineId)` · `void saveAll(List<StockRecord>)` |
 | `LocalityRepository` | `List<String> findDistricts(String region)` · `boolean exists(String region, String district)` |
 
-Publish these on 15 Nov so others can compile; they become the contract.
+These interfaces were published before the schedule reset and remain the compile-time contract for all repository/service work.
 
 **CSV core (T07, HLD 4.9, 5.3).**
 - `RowMapper<T>` is the **only generic type declared in the project**: `String[] headers()`, `T fromRow(Map<String,String> row)`, `Map<String,String> toRow(T entity)`, and `default List<T> mapAll(List<Map<String,String>> rows)`, which converts every row and **skips a malformed row with a warning** (FR-DAT-03). There is no log file in v1.2; decide how the warning is shown and document it in the Javadoc.

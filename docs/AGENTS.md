@@ -2,7 +2,7 @@
 
 > **To the AI agent reading this:** this repository is an Object-Oriented Programming (OOP) course project built by a five-person student team. Each member has their own assigned tasks and strict file ownership. Follow the instructions below in order.
 
-Documents and agent files are at version 1.2.
+Documents and agent files are at version 1.3 (schedule reset on 12 December 2026; product scope unchanged).
 
 | Code | Name           | GitHub                | Instruction file                     |
 | ---- | -------------- | --------------------- | ------------------------------------ |

@@ -5,8 +5,8 @@
 |                      |                                                                       |
 | -------------------- | --------------------------------------------------------------------- |
 | **Document**   | 03 — Architecture and Folder Structure                               |
-| **Version**    | 1.2 (simplified scope — see the 01 SRS change log; 78 → 57 classes) |
-| **Date**       | 13 November 2026                                                      |
+| **Version**    | 1.3 (same architecture; schedule reset in document 04) |
+| **Date**       | 12 December 2026                                                     |
 | **Depends on** | 01 SRS, 02 High-Level Design                                          |
 
 **Owner codes used in this document** (full details in document 05): **P1** Worku Wondoson · **P2** Tensaye Daniel · **P3** Wubet Tamrat · **P4** Tesnim Abdi · **P5** Yamsin Mustefa.

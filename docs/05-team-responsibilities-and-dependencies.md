@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | 05 — Team Responsibilities and Dependencies |
-| **Version** | 1.2 (simplified scope — see the 01 SRS change log. `CustomerMenu` moves from P3 to P2; pharmacy and stock file repositories move from P4 to P5) |
-| **Date** | 13 November 2026 |
+| **Version** | 1.3 (same responsibilities; schedule reset recorded in document 04) |
+| **Date** | 12 December 2026 |
 | **Depends on** | 03 Architecture and Folder Structure (class owners), 04 Implementation Plan (task IDs and dates) |
 
 ---
@@ -69,13 +69,13 @@ R = responsible, S = supports, V = reviews.
 | Search engine | T17, T29: `TextSimilarity`, `SearchService`, `SearchResult` |
 | Wiring | T21: `AppContext`, `Main`, `SeedDataCopier` |
 | Integration and release | T38, T41, T43, T46, T47, T48 |
-| Management | Daily check-in, merging, schedule and risks, instructor communication (**v1.2 scope agreement on 15 Nov**), cut decisions |
+| Management | Daily check-in, merging, schedule and risks, instructor communication (confirm submission expectations and unchanged v1.2 scope on 13 Dec), cut decisions |
 
 **Concepts to explain:** interfaces and a class implementing two interfaces (`FileUserRepository`); generic interface with a `default` method (`RowMapper`); checked `IOException`, try-with-resources, exception translation (`CsvFile`); 2D arrays and nested loops (`TextSimilarity`); static methods; `Comparator` and immutable `SearchResult`; composition and constructor injection (`AppContext`); `try … finally` (`Main`).
 
-**Needs from others:** model skeleton and `Location` (P4, 15 Nov); `FreshnessClassifier` (P4, 16 Nov); `AppConfig` (P2, 21 Nov); four file repositories (P5, 21–22 Nov); AI contracts (P2, 19 Nov, for review).
+**Needs from others:** model, exceptions, repository interfaces, CSV core, `FreshnessClassifier` and `PasswordHasher` are already merged; `AppConfig` (P2, 15 Dec); four file repositories (P5, 18–19 Dec); AI contracts (P2, 14 Dec, for review).
 
-**Provides to others:** project skeleton (14 Nov); repository interfaces (15 Nov); `CsvFile` (17 Nov) and the file repository pattern (19 Nov); `AppContext` (24 Nov); `SearchService` (28 Nov); reviews and merges.
+**Provides to others:** project skeleton, repository interfaces, CSV core, `FileUserRepository` pattern and model/freshness/security foundation are already available; `TextSimilarity` (16 Dec), `AppContext` (20 Dec), `SearchService` (23 Dec), followed by integration/review support.
 
 ### 4.2 P2 — Tensaye Daniel (AI Integration Lead, Customer-Facing Menus)
 
@@ -93,9 +93,9 @@ R = responsible, S = supports, V = reviews.
 
 **Concepts to explain:** interface and polymorphism (`LlmClient` with `HttpLlmClient` and the fake); multi-catch and exception chaining (`HttpLlmClient`); `StringBuilder` (`PromptBuilder`); immutable class with static factory methods and a nested enum (`AiOutcome`); `public static final` constants and `import static` (`AppConfig`); custom exception (`AiServiceException`); `Menu` subclasses overriding abstract methods.
 
-**Needs from others:** exception base class (P4, 15 Nov); `ConsoleHelper` and `Menu` (P3, 18–19 Nov); `CatalogueService` and `LocalityService` (P5, 23 Nov); `SearchService` (P1, 28 Nov; signature fixed in HLD 4.7).
+**Needs from others:** exception base class is already merged; `ConsoleHelper` and `Menu` (P3, 14–15 Dec); `CatalogueService` and `LocalityService` (P5, 20–21 Dec); `SearchService` (P1, 23 Dec; signature fixed in HLD 4.7).
 
-**Provides to others:** AI contracts (19 Nov); `AppConfig` (21 Nov) to P1, P3, P5; an empty `CustomerMenu` (27 Nov) so `StartMenu` can open it; working `AiAssistantService` (29 Nov); the AI demonstration plan.
+**Provides to others:** AI contracts (14 Dec); `AppConfig` (15 Dec) to P1, P3 and P5; an empty `CustomerMenu` (22 Dec) so `StartMenu` can compile; working `AiAssistantService` (23 Dec); full customer/AI menus (25–26 Dec). The 17 Dec progress demo reports existing work only.
 
 ### 4.3 P3 — Wubet Tamrat (Services, Console Foundation, Presentation)
 
@@ -111,9 +111,9 @@ R = responsible, S = supports, V = reviews.
 
 **Concepts to explain:** abstract class and Template Method with a `final` method (`Menu.run()`); ordered catch blocks, subclass before superclass (`Menu`); `AutoCloseable` and method overloading (`ConsoleHelper`); `Scanner` and `NumberFormatException`; `instanceof` pattern matching as a justified downcast (`AuthService.requirePharmacist`); heterogeneous `List<User>` (`listUsers`); composition (`AuthService` has a `Session`); `throw` of custom exceptions in services.
 
-**Needs from others:** model skeleton and validation (P4, 15 and 18 Nov); exceptions (P4, 15 Nov); repository interfaces (P1, 15 Nov); `FileUserRepository` (P1, 19 Nov); `FreshnessClassifier` (P4, 16 Nov); `LocalityService` (P5, 23 Nov).
+**Needs from others:** model, exceptions, repository interfaces, `FileUserRepository`, `FreshnessClassifier` and `PasswordHasher` are already merged; `LocalityService` (P5, 21 Dec).
 
-**Provides to others:** `PasswordHasher` (16 Nov, for seed hashes); `ConsoleHelper` (18 Nov) and `Menu` (19 Nov) for all menu authors; `AuthService` (23 Nov); `PharmacyService` (25 Nov); `InventoryService` (28 Nov); slides and script (8 Dec).
+**Provides to others:** `PasswordHasher` is already merged; `ConsoleHelper` (14 Dec) and `Menu` (15 Dec) for all menu authors; `AuthService` (18 Dec); `PharmacyService` (22 Dec); `InventoryService` (24 Dec); final slides and script (28 Dec).
 
 ### 4.4 P4 — Tesnim Abdi (Model, Exceptions, Pharmacist Menu, Testing)
 
@@ -129,11 +129,11 @@ R = responsible, S = supports, V = reviews.
 
 **Concepts to explain:** abstract class with an abstract method and subclasses calling `super(...)` (`User`); overriding `toString`, `equals`, `hashCode` with `@Override`; `final` class and `final` fields (`Location`); encapsulation and invariants (`Pharmacy` status methods, no setters); constructor overloading and `this(...)` chaining (`StockRecord`, `Medicine`); exception hierarchy with four constructors (`MedFinderException`); enums with fields; a pure static function (`FreshnessClassifier`).
 
-**Needs from others:** project skeleton (P1, 14 Nov); `ConsoleHelper` and `Menu` (P3, 18–19 Nov); `LocalityService` (P5, 23 Nov); `PharmacyService` (P3, 25 Nov); `InventoryService` (P3, 28 Nov); `CatalogueService` (P5, 23 Nov).
+**Needs from others:** project skeleton, model, exceptions, repositories, `FreshnessClassifier` and console foundation are already merged or scheduled first; repositories from P5 (18–19 Dec), `LocalityService` and `CatalogueService` (20–21 Dec), `PharmacyService` (P3, 22 Dec) and `InventoryService` (P3, 24 Dec).
 
-**Provides to others:** exceptions and model skeleton (15 Nov — the earliest and most widely needed handoff); `Location` and `MatchLevel` (15 Nov); `FreshnessClassifier` (16 Nov); validated model with status rules (18 Nov).
+**Provides to others:** exceptions, enums, model, `Location`, `MatchLevel`, `FreshnessClassifier` and status validation are already merged. Support P5's repository work (18–19 Dec), then implement `PharmacistMenu` by 26 Dec; execute acceptance scenarios with P5 on 27 Dec and fix owned defects by 28 Dec.
 
-**First three days:** exceptions and enums (15 Nov); model skeleton with fields and constructors only, validation later (15 Nov). If late by more than one day, tell P1. Pair sessions with P3 start on 14 Nov.
+**Reset-window plan:** review task dependencies and pair with P3/P5 from 13 Dec; support the critical repository handoff first. Escalate a blocker on the same day.
 
 ### 4.5 P5 — Yamsin Mustefa (Data, Four Repositories, Locality and Catalogue, Two Menus, Test Cases)
 
@@ -149,11 +149,11 @@ R = responsible, S = supports, V = reviews.
 
 **Concepts to explain:** implementing two interfaces in one class and overriding interface methods (file repositories); reading and converting CSV values (`Integer.parseInt`, `Double.parseDouble`, `Instant.parse`); `switch` on an enum to choose the next menu, with dynamic dispatch of `run()` (`StartMenu`); string methods and similarity matching (`LocalityService.matchDistrict`); polymorphic printing of a `List<User>` (`AdministratorMenu`).
 
-**Needs from others:** `PasswordHasher` (P3, 16 Nov); column layouts (document 02, Section 5); `CsvFile` (P1, 17 Nov) and `FileUserRepository` pattern (P1, 19 Nov); `TextSimilarity` (P1, 21 Nov); `ConsoleHelper` and `Menu` (P3, 18–19 Nov); `AuthService` (P3, 23 Nov); `PharmacyService` (P3, 25 Nov); empty `CustomerMenu` (P2, 27 Nov).
+**Needs from others:** `PasswordHasher`, column layouts, `CsvFile`, the `FileUserRepository` pattern and `AuthService` dependencies are ready/scheduled; `TextSimilarity` (P1, 16 Dec); `ConsoleHelper` and `Menu` (P3, 14–15 Dec); `AuthService` (P3, 18 Dec); `PharmacyService` (P3, 22 Dec); empty `CustomerMenu` (P2, 22 Dec).
 
-**Provides to others:** seed data (18 Nov); four file repositories (21–22 Nov) needed by `SearchService` and all services; `LocalityService` and `CatalogueService` (23 Nov); test scenarios (29 Nov); results of scenario runs (5 Dec).
+**Provides to others:** seed data (15 Dec); `FileMedicineRepository` and `FileLocalityRepository` (18 Dec); `FilePharmacyRepository` and `FileStockRepository` (19 Dec); `CatalogueService` (20 Dec); `LocalityService` (21 Dec); `StartMenu` (24 Dec); `AdministratorMenu` and test scenarios (25 Dec); scenario results (27 Dec).
 
-**First three days:** medicine list of at least 40 entries (15–16 Nov); sub-city list (confirm with the team); the 12 pharmacies of document 03, Section 6.2; ask P3 for the hashing helper on 16 Nov. Pair sessions with P3 and P4 start on 14 Nov.
+**Reset-window plan:** finish all five seed files first, then copy the merged P1 repository pattern. Pair with P3 and P4 from 13 Dec; alert P1 the same day if a dependency slips.
 
 ## 5. Who Depends on Whom
 
@@ -161,66 +161,66 @@ Each row reads: *the person on the left needs this from the person in the third 
 
 | Who needs it | What | From | Due |
 |---|---|---|---|
-| Everyone | Project skeleton, build, branch rules | P1 | 14 Nov |
-| P1, P2, P3, P5 | Exceptions and model skeleton, `Location`, `MatchLevel` | P4 | 15 Nov |
-| P3, P5 | Repository interfaces | P1 | 15 Nov |
-| P5 | `PasswordHasher` (seed hashes) | P3 | 16 Nov |
-| P1 (`SearchService`), P3 (`InventoryService`), P4 (`PharmacistMenu`) | `FreshnessClassifier` | P4 | 16 Nov |
-| P5 | `CsvFile` | P1 | 17 Nov |
-| P1, P3, P5 | Validated model with `Pharmacy` status rules | P4 | 18 Nov |
-| P1, P3 | Seed data | P5 | 18 Nov |
-| All menu authors (P2, P4, P5) | `ConsoleHelper` | P3 | 18 Nov |
-| All menu authors (P2, P4, P5) | Abstract `Menu` | P3 | 19 Nov |
-| P5 | `FileUserRepository` as the pattern | P1 | 19 Nov |
-| P1 (review) | AI contracts | P2 | 19 Nov |
-| P1, P3, P5 | `AppConfig` | P2 | 21 Nov |
-| P5 (`LocalityService`) | `TextSimilarity` | P1 | 21 Nov |
-| P1 (`SearchService`), P3 (services) | Four file repositories | P5 | 21–22 Nov |
-| P3 (`PharmacyService`), P2 (`CustomerMenu`, `AiModeMenu`), P4 (`PharmacistMenu`) | `LocalityService` | P5 | 23 Nov |
-| P2 (`CustomerMenu`), P4 (`PharmacistMenu`) | `CatalogueService` | P5 | 23 Nov |
-| P5 (`StartMenu`, `AdministratorMenu`) | `AuthService`, `Session` | P3 | 23 Nov |
-| P1 (`AppContext` wiring) | All services as they are merged | P3, P5, P2 | 23–29 Nov |
-| P4 (`PharmacistMenu`), P5 (`AdministratorMenu`) | `PharmacyService` | P3 | 25 Nov |
-| P5 (`StartMenu`) | Empty `CustomerMenu` | P2 | 27 Nov |
-| P4 (`PharmacistMenu`) | `InventoryService` | P3 | 28 Nov |
-| P2 (`CustomerMenu`, `AiModeMenu`) | `SearchService` | P1 | 28 Nov |
-| P5 (running test cases), P3 (slides) | Finished menus and features | all | 2 Dec (M3) |
-| Everyone | Defect list and priorities | P1 | 3 Dec |
+| Everyone | Project skeleton, build, branch rules | P1 | Done pre-reset |
+| P1, P2, P3, P5 | Exceptions, model, `Location`, `MatchLevel` | P4 | Done pre-reset |
+| P3, P5 | Repository interfaces | P1 | Done pre-reset |
+| P5 | `PasswordHasher` (seed hashes) | P3 | Done pre-reset |
+| P1, P3, P4 | `FreshnessClassifier` | P4 | Done pre-reset |
+| P5 | `CsvFile` and `RowMapper` | P1 | Done pre-reset |
+| P1, P3, P5 | Validated model and `Pharmacy` status rules | P4 | Done pre-reset |
+| P1, P3 | Seed data | P5 | 15 Dec |
+| All menu authors | `ConsoleHelper` | P3 | 14 Dec |
+| All menu authors | Abstract `Menu` | P3 | 15 Dec |
+| P5 | `FileUserRepository` pattern | P1 | Done 12 Dec |
+| P1 (review) | AI contracts | P2 | 14 Dec |
+| P1, P3, P5 | `AppConfig` | P2 | 15 Dec |
+| P5 (`LocalityService`) | `TextSimilarity` | P1 | 16 Dec |
+| P1, P3 | Four remaining file repositories | P5; P4 supports | 18–19 Dec |
+| P3, P2, P4 | `LocalityService` | P5 | 21 Dec |
+| P2, P4 | `CatalogueService` | P5 | 20 Dec |
+| P5 | `AuthService`, `Session` | P3 | 18 Dec |
+| P1 | `AppContext`, `SeedDataCopier` | P1 | 20 Dec |
+| P4, P5 | `PharmacyService` | P3 | 22 Dec |
+| P5 | Empty `CustomerMenu` | P2 | 22 Dec |
+| P4 | `InventoryService` | P3 | 24 Dec |
+| P2 | `SearchService` | P1 | 23 Dec |
+| All | Menu completion / feature milestone M3 | All owners | 26 Dec |
+| P5, P4 | Acceptance runs and results | P5, P4; P1 integrates | 27 Dec |
+| Everyone | Code complete and Must defects closed (M4) | All owners; P1 coordinates | 28 Dec |
 
 ### Dependency Picture
 
-```
-WEEK 1
- P1 T01 skeleton ──┬──► P4 T03–T05 exceptions, enums, Location, model ──► P1 T06 interfaces
-                   │                                                    └─► P3, P5 compile against the model
-                   ├──► P3 T11 PasswordHasher ──► P5 T12 seed data
-                   ├──► P3 T10 ConsoleHelper ──► P3 T10b Menu ──────────────► all menu authors
-                   └──► P2 T22 AI spike ──► P2 T23 AI contracts
+```text
+COMPLETED BASELINE (verified through 12 Dec)
+ P4 model/exceptions/freshness ─┬─► P1 repository interfaces, CSV core, T13 pattern
+ P3 PasswordHasher ─────────────┘
+ P2 T22 LLM proof of concept
 
-WEEK 2
- P1 T07 CsvFile ──► P1 T13 FileUserRepository ──► P5 T14, T15 four file repositories
-                                                     └──► P5 T24 CatalogueService, T24b LocalityService
- P1 T17 TextSimilarity ──► P5 T24b (matchDistrict)
- P3 T19 AuthService + P5 T24b ──► P3 T20 PharmacyService
- P2 T16 config, T25 client, T26 prompt, T27 parser
+13–21 DEC: FOUNDATION AND DATA
+ P3 T10 (14 Dec) ─► T10b (15 Dec) ─► all menus
+ P2 T23/T16 (14–15 Dec) ─┐
+ P1 T17 (16 Dec) ─────────┼─► P5 T24b (21 Dec)
+ P5 T12 (15 Dec) ─► T14/T15 (18–19 Dec) ─► P1 T29 (23 Dec)
+ P1 T13 + T16 + T12 ─► T21 (20 Dec); P3 T19 (18 Dec) ─► P3 T20 (22 Dec)
 
-WEEK 3
- P5 T14/T15 + P1 T17 + P4 T08 ──► P1 T29 SearchService ──┬──► P2 T35 CustomerMenu
-                                                         └──► P2 T36 AiModeMenu
- P2 T25–T27 ──► P2 T30 AiAssistantService ────────────────────► P2 T36
- P3 T20, T28 services ──► P4 T34 PharmacistMenu, P5 T33 AdministratorMenu
- P3 T19 ──► P5 T32 StartMenu
+22–26 DEC: SEARCH AND MENUS
+ P1 T29 + P5 T24/T24b ─► P2 T35 empty handoff (22 Dec) ─► P5 T32 (24 Dec); full T35 due 25 Dec
+ P2 T25–T27 ─► T30 (23 Dec) ─► P2 T36 (26 Dec)
+ P3 T20 ─► P3 T28 (24 Dec) ─► P4 T34 (26 Dec)
+ P3 T20 + T19 ─► P5 T33 (25 Dec)
+ all core components ─► M3 feature target (26 Dec)
 
-WEEK 4
- all menus ──► P1 T38 integration ──► all T40 fixes ──► P5/P4 T39 test runs ──► P1 T46 release
- working features ──► P3 T45 slides ──► P1/P3 T47 rehearsal
+27–31 DEC: VERIFICATION AND DELIVERY
+ M3 ─► T38/T39/T41/T42 ─► T40/T46 code complete (28 Dec)
+ T45 ─► T47 rehearsal (29–30 Dec) ─► T48 final completion (31 Dec)
 ```
 
 ### Critical Path
+**Critical Path**
 
-**T01 skeleton → T05a model → T06/T07 interfaces and CSV helper → T13 first file repository → T14/T15 remaining file repositories → T29 SearchService → T35 and T36 customer and AI menus → T38 integration → T40 fixes → T46 release.**
+**Completed baseline (T05a/T06/T07/T13) → T12 seed data and T14/T15 repositories → T17/T16 → T24b and T21 → T29 SearchService → T35/T36 customer and AI menus → T38/T39 integration and acceptance → T40 fixes → T46 code-complete release on 28 Dec.**
 
-Any delay on this chain delays delivery day for day. The most sensitive handoffs are the **model skeleton (15 Nov)**, the **file repository pattern (19 Nov)**, **P5's file repositories (22 Nov)** and **SearchService (28 Nov)**.
+Any delay on this chain threatens the 28 Dec code-complete target. The most sensitive remaining handoffs are **seed data (15 Dec)**, **P5's repositories (18–19 Dec)**, **LocalityService (21 Dec)** and **SearchService (23 Dec)**. The final project completion/submission date remains **31 Dec**.
 
 ### Who Is Depended On Most
 
@@ -230,7 +230,7 @@ Any delay on this chain delays delivery day for day. The most sensitive handoffs
 | P3 | `ConsoleHelper`, `Menu` and services are needed by all menu authors | Console foundation first; P2 is the backup |
 | P1 | File repository pattern and `SearchService` feed several people | P1 takes no new tasks after Week 3; P3 is the backup for search |
 | P5 | Four file repositories feed `SearchService` and every service | They copy one finished pattern (`FileUserRepository`); P4 supports in Week 2 (P4's Week 2 is free); P1 reviews quickly |
-| P2 | Customer and AI menus are on the critical path at the end | `CustomerMenu` is short; empty version merged by 27 Nov; P3 is the backup |
+| P2 | Customer and AI menus are on the critical path at the end | Empty `CustomerMenu` due 22 Dec; full customer/AI menus due 25–26 Dec; P3 is the backup |
 
 ## 6. Collaboration Rules
 

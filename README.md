@@ -4,7 +4,7 @@ MedFinder is a Java **command-line** application for Addis Ababa. It helps a pat
 
 It is an Object-Oriented Programming course project built by a five-person team.
 
-> **Status:** project skeleton (tasks T01 and T02). Build, settings and demo-account instructions are added in task T43.
+> **Status (12 Dec 2026):** foundation through T13 is merged; 47 unit tests pass. The console application is still a placeholder, and remaining tasks are scheduled for 13–28 Dec. Progress demonstration: 17 Dec afternoon (show completed work only). Final project completion: 31 Dec; code-complete target: 28 Dec.
 
 ## Requirements
 
