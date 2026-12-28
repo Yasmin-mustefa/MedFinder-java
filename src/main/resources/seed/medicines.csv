@@ -14,7 +14,7 @@ id,name,category,dosageForm,strength,prescriptionRequired,active
 12,Doxycycline,Antibiotic,Capsule,100mg,true,true
 13,Omeprazole,Gastrointestinal,Capsule,20mg,false,true
 14,Pantoprazole,Gastrointestinal,Tablet,40mg,true,true
-15,ORS,Rehydration,Powder,sachet,false,true
+15,ORS,Rehydration,Powder,1 sachet,false,true
 16,Loperamide,Gastrointestinal,Capsule,2mg,false,true
 17,Metformin,Antidiabetic,Tablet,500mg,true,true
 18,Glibenclamide,Antidiabetic,Tablet,5mg,true,true

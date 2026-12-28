@@ -1,6 +1,6 @@
 
 id,role,fullName,email,passwordHash
-1,ADMIN,MedFinder Administrator,admin@medfinder.test,38Mmkx5h8NKt9erUZqOvsA==:p96nomqsjg9Q1HzMMWxgB38nUJHa1caI4ivlq9GHVzU=
+1,ADMINISTRATOR,MedFinder Administrator,admin@medfinder.test,38Mmkx5h8NKt9erUZqOvsA==:p96nomqsjg9Q1HzMMWxgB38nUJHa1caI4ivlq9GHVzU=
 2,PHARMACIST,Pharmacist 1,pharmacist1@medfinder.test,InCh366wy0Y4li5k0r4K2Q==:JUAtacOeni2F6wVAMCR8raXai6mGIXLn14e1wGdO7tM=
 3,PHARMACIST,Pharmacist 2,pharmacist2@medfinder.test,LIfF0QLDVLC1Bz5bxdAZxw==:K++mItwrKt9hh55JfFUdXtKsbD/dvU1CDe+pK0LPcBk=
 4,PHARMACIST,Pharmacist 3,pharmacist3@medfinder.test,F5LlG0M6+7QRrux42JRRcg==:8HKKS86bLXDP4jzqsOsc+z+prJRrmFvpwfMac49x9/A=
